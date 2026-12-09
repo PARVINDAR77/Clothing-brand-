@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FASH – Le Boutique des Damme. A scroll-driven luxury fashion editorial showcase celebrating timeless silhouettes, tailored outerwear, and artisanal footwear." />
+  <title>FASH – Le Boutique des Damme</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b98d63'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Anton (display headlines), Playfair Display (editorial serif), Poppins (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Cinematic dynamic background canvas (shifts tan -> cream -> tan on scroll) -->
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <!-- Soft frosted header backdrop beneath mix-blend-mode: difference nav for crisp legibility -->
+  <div class="site-header-scrim" aria-hidden="true"></div>
+
+  <!-- Fixed Centered Navigation (white with mix-blend-mode: difference) -->
+  <header class="site-header" role="banner">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link is-active" href="#home" data-section="home" aria-current="true">Home</a></li>
+        <li><a class="site-nav__link" href="#edit" data-section="edit">Edit</a></li>
+        <li><a class="site-nav__link" href="#luxury" data-section="luxury">Luxury</a></li>
+        <li><a class="site-nav__link" href="#shoes" data-section="shoes">Shoes</a></li>
+        <li><a class="site-nav__link" href="#style" data-section="style">Style</a></li>
+        <li><a class="site-nav__link" href="#shop" data-section="shop">Shop</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ================================================================
+         SECTIONS 1 & 2 UNIFIED CONTINUOUS CINEMATIC STAGE (#home -> #edit)
+         Matches the reference video exactly:
+         0.00: Clean Hero ("FASH" left, interactive wardrobe rack right; cloth is inside rack).
+         0.02 -> 0.36: Selected cloth lifts out of its hanger & sweeps across "FASH".
+         0.34 -> 0.64: Model glides into center in neutral slip; the SAME single cloth lands on her.
+         0.60 -> 0.80: Smooth photorealistic fit reveal — she wears the chosen cloth properly!
+         0.78 -> 1.00: Outfit Edit corner product tags glide in around her with opposing parallax.
+    ================================================================ -->
+    <section id="home" class="section section--intro-runway" data-theme="tan" aria-labelledby="hero-heading">
+      <!-- Precision scroll anchor for "Edit" nav link & "START EXPLORING" -->
+      <div id="edit" class="runway-edit-anchor" aria-hidden="true"></div>
+
+      <div class="intro-sticky" id="introSticky">
+        <!-- LAYER A: HERO STAGE ("FASH" left + interactive wardrobe rack right) -->
+        <div class="hero-stage" id="heroStage">
+          <!-- Left brand lockup (pure video 00:00 minimalism: FASH + LE BOUTIQUE DES DAMME) -->
+          <div class="hero-brand" id="heroBrand">
+            <h1 id="hero-heading" class="display-headline hero-brand__title">FASH</h1>
+            <p class="hero-brand__subtitle">LE BOUTIQUE DES DAMME</p>
+          </div>
+
+          <!-- Bottom-left scroll cue -->
+          <a href="#edit" class="hero-explore" id="heroExplore" aria-label="Start exploring and dress the model">
+            <span class="hero-explore__label">START EXPLORING</span>
+            <span class="hero-explore__line" aria-hidden="true"></span>
+          </a>
+
+          <!-- Right dynamic boutique wardrobe rack (real live hangers that physically part & turn open on click!) -->
+          <div class="hero-wardrobe" id="heroWardrobe">
+            <figure class="hero-shelf" id="heroShelf">
+              <img
+                src="assets/shelf-empty.png"
+                data-asset="shelf-empty.png"
+                width="900"
+                height="1080"
+                alt="Minimalist cream boutique alcove with a brushed-brass hanging rail above four white display plinths holding luxury handbags and nude stiletto heels"
+                class="hero-shelf__img"
+                decoding="async"
+                fetchpriority="high"
+              />
+
+              <!-- Dynamic physical wardrobe rail: 4 live hanging garments with rod-clasping brass hooks & sculpted satin-oak hangers -->
+              <div class="wardrobe-rail" id="wardrobeRail" data-opened="" role="radiogroup" aria-label="Interactive boutique wardrobe rack — hover or click any garment to part the rail and open it">
+                <!-- Shared brushed champagne-brass & satin-oak SVG gradients (matched to shelf-empty.png rail) -->
+                <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="fashBrassHook" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ebd6a7" />
+                      <stop offset="48%" stop-color="#b59b6d" />
+                      <stop offset="100%" stop-color="#6b512a" />
+                    </linearGradient>
+                    <linearGradient id="fashBrassStem" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#5c4421" />
+                      <stop offset="28%" stop-color="#b69b6c" />
+                      <stop offset="68%" stop-color="#dfca9c" />
+                      <stop offset="100%" stop-color="#7c6036" />
+                    </linearGradient>
+                    <linearGradient id="fashWoodBar" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#e5c8a1" />
+                      <stop offset="45%" stop-color="#c99f6e" />
+                      <stop offset="100%" stop-color="#966e43" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <button
+                  type="button"
+                  class="rack-hanger rack-hanger--coat is-active"
+                  role="radio"
+                  aria-checked="true"
+                  data-wardrobe="coat"
+                  aria-label="Open Camel Trench Coat on wardrobe rail"
+                >
+                  <svg class="rack-hanger__hook" viewBox="0 0 16 28" width="16" height="28" aria-hidden="true">
+                    <!-- Over-rod brass saddle arch (center left clear so the real brass rail threads cleanly through the hook) -->
+                    <ellipse cx="8" cy="4.4" rx="2.9" ry="1.05" fill="rgba(43,32,24,0.34)" />
+                    <path d="M5.7 4.4 C5.7 1.3, 10.3 1.3, 10.3 4.4" fill="none" stroke="url(#fashBrassHook)" stroke-width="2.15" stroke-linecap="round" />
+                    <path d="M6.4 2.8 C7.3 1.9, 8.7 1.9, 9.5 2.7" fill="none" stroke="rgba(255,248,230,0.68)" stroke-width="0.75" stroke-linecap="round" />
+                    <!-- Slim vertical stem emerging cleanly from underneath the rail shadow -->
+                    <ellipse cx="8" cy="14.1" rx="2.1" ry="0.9" fill="rgba(43,32,24,0.36)" />
+                    <rect x="7.05" y="13.5" width="1.9" height="13.5" rx="0.95" fill="url(#fashBrassStem)" />
+                    <line x1="7.55" y1="15.0" x2="7.55" y2="25.4" stroke="rgba(255,248,230,0.52)" stroke-width="0.55" stroke-linecap="round" />
+                    <rect x="6.45" y="25.2" width="3.1" height="1.8" rx="0.8" fill="url(#fashBrassHook)" />
+                  </svg>
+                  <span class="rack-hanger__body">
+                    <svg class="rack-hanger__wood" viewBox="0 0 100 26" width="100" height="26" aria-hidden="true">
+                      <path d="M50 2 C40 5, 22 12, 6 19.5 C3.8 20.8, 4.6 24.4, 8 24 C22 20.6, 38.5 15.5, 50 15.5 C61.5 15.5, 78 20.6, 92 24 C95.4 24.4, 96.2 20.8, 94 19.5 C78 12, 60 5, 50 2 Z" fill="url(#fashWoodBar)" stroke="#7c5731" stroke-width="0.85" />
+                      <path d="M11 20 C25 13.5, 40.5 7.8, 50 5.6 C59.5 7.8, 75 13.5, 89 20" fill="none" stroke="rgba(255,245,228,0.48)" stroke-width="1.05" stroke-linecap="round" />
+                    </svg>
+                    <span class="rack-hanger__garment">
+                      <img
+                        src="assets/coat-hero.png"
+                        data-asset="coat-hero.png"
+                        width="641"
+                        height="1090"
+                        alt="Camel Trench Coat hanging on a wooden boutique hanger"
+                        class="rack-hanger__img"
+                        decoding="async"
+                        fetchpriority="high"
+                      />
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="rack-hanger rack-hanger--dress"
+                  role="radio"
+                  aria-checked="false"
+                  data-wardrobe="dress"
+                  aria-label="Open Ivory Silk Midi Dress on wardrobe rail"
+                >
+                  <svg class="rack-hanger__hook" viewBox="0 0 16 28" width="16" height="28" aria-hidden="true">
+                    <ellipse cx="8" cy="4.4" rx="2.9" ry="1.05" fill="rgba(43,32,24,0.34)" />
+                    <path d="M5.7 4.4 C5.7 1.3, 10.3 1.3, 10.3 4.4" fill="none" stroke="url(#fashBrassHook)" stroke-width="2.15" stroke-linecap="round" />
+                    <path d="M6.4 2.8 C7.3 1.9, 8.7 1.9, 9.5 2.7" fill="none" stroke="rgba(255,248,230,0.68)" stroke-width="0.75" stroke-linecap="round" />
+                    <ellipse cx="8" cy="14.1" rx="2.1" ry="0.9" fill="rgba(43,32,24,0.36)" />
+                    <rect x="7.05" y="13.5" width="1.9" height="13.5" rx="0.95" fill="url(#fashBrassStem)" />
+                    <line x1="7.55" y1="15.0" x2="7.55" y2="25.4" stroke="rgba(255,248,230,0.52)" stroke-width="0.55" stroke-linecap="round" />
+                    <rect x="6.45" y="25.2" width="3.1" height="1.8" rx="0.8" fill="url(#fashBrassHook)" />
+                  </svg>
+                  <span class="rack-hanger__body">
+                    <svg class="rack-hanger__wood" viewBox="0 0 100 26" width="100" height="26" aria-hidden="true">
+                      <path d="M50 2 C41 5.2, 24 12, 9 19.2 C6.8 20.4, 7.6 24, 11 23.6 C24.5 20.4, 39.5 15.5, 50 15.5 C60.5 15.5, 75.5 20.4, 89 23.6 C92.4 24, 93.2 20.4, 91 19.2 C76 12, 59 5.2, 50 2 Z" fill="url(#fashWoodBar)" stroke="#7c5731" stroke-width="0.85" />
+                      <path d="M14 19.6 C27 13.5, 41 7.8, 50 5.6 C59 7.8, 73 13.5, 86 19.6" fill="none" stroke="rgba(255,245,228,0.48)" stroke-width="1.05" stroke-linecap="round" />
+                    </svg>
+                    <span class="rack-hanger__garment">
+                      <img
+                        src="assets/dress-hero.png"
+                        data-asset="dress-hero.png"
+                        width="228"
+                        height="474"
+                        alt="Ivory Silk Midi Dress hanging on a wooden boutique hanger"
+                        class="rack-hanger__img"
+                        decoding="async"
+                        fetchpriority="high"
+                      />
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="rack-hanger rack-hanger--scarf"
+                  role="radio"
+                  aria-checked="false"
+                  data-wardrobe="scarf"
+                  aria-label="Open Camel Cashmere Scarf on wardrobe rail"
+                >
+                  <svg class="rack-hanger__hook" viewBox="0 0 16 28" width="16" height="28" aria-hidden="true">
+                    <ellipse cx="8" cy="4.4" rx="2.9" ry="1.05" fill="rgba(43,32,24,0.34)" />
+                    <path d="M5.7 4.4 C5.7 1.3, 10.3 1.3, 10.3 4.4" fill="none" stroke="url(#fashBrassHook)" stroke-width="2.15" stroke-linecap="round" />
+                    <path d="M6.4 2.8 C7.3 1.9, 8.7 1.9, 9.5 2.7" fill="none" stroke="rgba(255,248,230,0.68)" stroke-width="0.75" stroke-linecap="round" />
+                    <ellipse cx="8" cy="14.1" rx="2.1" ry="0.9" fill="rgba(43,32,24,0.36)" />
+                    <rect x="7.05" y="13.5" width="1.9" height="13.5" rx="0.95" fill="url(#fashBrassStem)" />
+                    <line x1="7.55" y1="15.0" x2="7.55" y2="25.4" stroke="rgba(255,248,230,0.52)" stroke-width="0.55" stroke-linecap="round" />
+                    <rect x="6.45" y="25.2" width="3.1" height="1.8" rx="0.8" fill="url(#fashBrassHook)" />
+                  </svg>
+                  <span class="rack-hanger__body">
+                    <!-- Compact luxury boutique satin-oak scarf-bar hanger tucked neatly inside the cashmere fold -->
+                    <svg class="rack-hanger__wood rack-hanger__wood--scarf" viewBox="0 0 80 28" width="80" height="28" aria-hidden="true">
+                      <path d="M40 2.5 C31 6.5, 20 13, 13 18.5 L67 18.5 C60 13, 49 6.5, 40 2.5 Z" fill="none" stroke="url(#fashWoodBar)" stroke-width="4.2" stroke-linejoin="round" />
+                      <path d="M40 2.5 C31 6.5, 20 13, 13 18.5 L67 18.5 C60 13, 49 6.5, 40 2.5 Z" fill="none" stroke="#7c5731" stroke-width="0.8" stroke-linejoin="round" />
+                      <rect x="10" y="17.5" width="60" height="5.5" rx="2.75" fill="url(#fashWoodBar)" stroke="#7c5731" stroke-width="0.8" />
+                    </svg>
+                    <span class="rack-hanger__garment">
+                      <img
+                        src="assets/scarf-hero.png"
+                        data-asset="scarf-hero.png"
+                        width="274"
+                        height="468"
+                        alt="Camel Cashmere Scarf draped on a wooden boutique scarf hanger"
+                        class="rack-hanger__img"
+                        decoding="async"
+                        fetchpriority="high"
+                      />
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="rack-hanger rack-hanger--blazer"
+                  role="radio"
+                  aria-checked="false"
+                  data-wardrobe="blazer"
+                  aria-label="Open Tailored Cream Blazer on wardrobe rail"
+                >
+                  <svg class="rack-hanger__hook" viewBox="0 0 16 28" width="16" height="28" aria-hidden="true">
+                    <ellipse cx="8" cy="4.4" rx="2.9" ry="1.05" fill="rgba(43,32,24,0.34)" />
+                    <path d="M5.7 4.4 C5.7 1.3, 10.3 1.3, 10.3 4.4" fill="none" stroke="url(#fashBrassHook)" stroke-width="2.15" stroke-linecap="round" />
+                    <path d="M6.4 2.8 C7.3 1.9, 8.7 1.9, 9.5 2.7" fill="none" stroke="rgba(255,248,230,0.68)" stroke-width="0.75" stroke-linecap="round" />
+                    <ellipse cx="8" cy="14.1" rx="2.1" ry="0.9" fill="rgba(43,32,24,0.36)" />
+                    <rect x="7.05" y="13.5" width="1.9" height="13.5" rx="0.95" fill="url(#fashBrassStem)" />
+                    <line x1="7.55" y1="15.0" x2="7.55" y2="25.4" stroke="rgba(255,248,230,0.52)" stroke-width="0.55" stroke-linecap="round" />
+                    <rect x="6.45" y="25.2" width="3.1" height="1.8" rx="0.8" fill="url(#fashBrassHook)" />
+                  </svg>
+                  <span class="rack-hanger__body">
+                    <svg class="rack-hanger__wood" viewBox="0 0 100 26" width="100" height="26" aria-hidden="true">
+                      <path d="M50 2 C40.5 5.2, 23 12, 8 19.3 C5.8 20.5, 6.6 24.2, 10 23.7 C24 20.5, 39 15.5, 50 15.5 C61 15.5, 76 20.5, 90 23.7 C93.4 24.2, 94.2 20.5, 92 19.3 C77 12, 59.5 5.2, 50 2 Z" fill="url(#fashWoodBar)" stroke="#7c5731" stroke-width="0.85" />
+                      <path d="M13 19.8 C26 13.5, 41 7.8, 50 5.6 C59 7.8, 74 13.5, 87 19.8" fill="none" stroke="rgba(255,245,228,0.48)" stroke-width="1.05" stroke-linecap="round" />
+                    </svg>
+                    <span class="rack-hanger__garment">
+                      <img
+                        src="assets/blazer-hero.png"
+                        data-asset="blazer-hero.png"
+                        width="324"
+                        height="464"
+                        alt="Tailored Cream Blazer hanging on a wooden boutique hanger"
+                        class="rack-hanger__img"
+                        decoding="async"
+                        fetchpriority="high"
+                      />
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </figure>
+
+            <!-- Tactile wardrobe selector dock for quick desktop, keyboard & mobile switching -->
+            <div class="wardrobe-dock" role="radiogroup" aria-label="Choose Hero wardrobe outfit">
+              <button type="button" class="wardrobe-dock__btn is-active" role="radio" aria-checked="true" data-wardrobe="coat">Trench Coat</button>
+              <button type="button" class="wardrobe-dock__btn" role="radio" aria-checked="false" data-wardrobe="dress">Silk Dress</button>
+              <button type="button" class="wardrobe-dock__btn" role="radio" aria-checked="false" data-wardrobe="scarf">Cashmere Scarf</button>
+              <button type="button" class="wardrobe-dock__btn" role="radio" aria-checked="false" data-wardrobe="blazer">Cream Blazer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER B: OUTFIT EDIT MODEL & CORNER TAGS (emerges on the same stage as Hero departs) -->
+        <div class="edit-stage" id="editStage" aria-labelledby="edit-heading">
+          <h2 id="edit-heading" class="sr-only">Outfit Edit</h2>
+
+          <!-- Center pixel-registered model dressing stack -->
+          <div class="edit-model" id="editModel" data-garment="coat">
+            <div class="edit-model__stack" id="editModelStack">
+              <!-- Neutral slip base pose (visible as whole cloth glides in, fades out cleanly once arms slip in) -->
+              <img
+                id="editModelBase"
+                src="assets/model-base.png"
+                data-asset="model-base.png"
+                width="760"
+                height="1040"
+                alt="Editorial model in a minimalist champagne silk slip ready to be styled"
+                class="edit-model__img edit-model__img--base"
+                decoding="async"
+              />
+              <!-- Real studio open-arms "putting it on" keyframe (45 deg arms, 1368x1040 centered at 180%) -->
+              <img
+                id="editModelPuton"
+                src="assets/model-coat-puton.png"
+                data-asset="model-coat-puton.png"
+                data-decorative-clone="true"
+                width="1368"
+                height="1040"
+                alt=""
+                aria-hidden="true"
+                class="edit-model__img edit-model__img--puton"
+                decoding="async"
+              />
+              <!-- Real studio half-closed "wrapping shut" intermediate keyframe (18 deg arms, 1368x1040 centered at 180%) -->
+              <img
+                id="editModelWrap"
+                src="assets/model-coat-wrap.png"
+                data-asset="model-coat-wrap.png"
+                data-decorative-clone="true"
+                width="1368"
+                height="1040"
+                alt=""
+                aria-hidden="true"
+                class="edit-model__img edit-model__img--wrap"
+                decoding="async"
+              />
+              <!-- Previous dressed look kept visible beneath during live Outfit Edit crossfade/drape swap -->
+              <img
+                id="editModelPrev"
+                src="assets/model-coat.png"
+                data-asset="model-coat.png"
+                data-decorative-clone="true"
+                width="760"
+                height="1040"
+                alt=""
+                aria-hidden="true"
+                class="edit-model__img edit-model__img--prev"
+                decoding="async"
+              />
+              <!-- Pixel-locked model naturally wearing the chosen wardrobe cloth -->
+              <img
+                id="editModelDressed"
+                src="assets/model-coat.png"
+                data-asset="model-coat.png"
+                width="760"
+                height="1040"
+                alt="Fashion model wearing the selected Camel Trench Coat"
+                class="edit-model__img edit-model__img--dressed"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <!-- Active outfit pill at bottom center once dressed -->
+          <div class="edit-wearing-pill" id="editWearingPill" aria-live="polite">
+            <span class="edit-wearing-pill__kicker">Now Wearing</span>
+            <span class="edit-wearing-pill__name" id="editWearingName">Camel Trench Coat</span>
+            <a href="#home" class="edit-wearing-pill__switch">Change Cloth ↑</a>
+          </div>
+
+          <!-- Four corner floating product tags with distinct parallax speeds & directions -->
+          <article class="edit-tag edit-tag--tl" data-parallax data-speed="-0.18">
+            <div class="edit-tag__card is-wearing" data-tryon="coat">
+              <div class="edit-tag__media">
+                <img
+                  src="assets/p-coat.png"
+                  data-asset="p-coat.png"
+                  width="362"
+                  height="640"
+                  alt="Tailored Long Coat in warm camel beige wool"
+                  class="edit-tag__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill" tabindex="0" role="button" aria-label="Wear Tailored Long Coat">
+                <h3 class="product-pill__name">Tailored Long Coat</h3>
+                <div class="product-pill__swatches" role="group" aria-label="Available colours for Tailored Long Coat">
+                  <button type="button" class="swatch-dot is-selected" data-color="camel" style="--swatch: #c8a27d;" aria-label="Warm Camel" aria-pressed="true"></button>
+                  <button type="button" class="swatch-dot" data-color="espresso" style="--swatch: #3d2e24;" aria-label="Deep Espresso" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="edit-tag edit-tag--bl" data-parallax data-speed="0.22">
+            <div class="edit-tag__card" data-tryon="scarf">
+              <div class="edit-tag__media">
+                <img
+                  src="assets/p-scarf.png"
+                  data-asset="p-scarf.png"
+                  width="330"
+                  height="490"
+                  alt="Soft Knit Scarf in oatmeal cream cashmere"
+                  class="edit-tag__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill" tabindex="0" role="button" aria-label="Wear Soft Knit Scarf">
+                <h3 class="product-pill__name">Soft Knit Scarf</h3>
+                <div class="product-pill__swatches" role="group" aria-label="Available colours for Soft Knit Scarf">
+                  <button type="button" class="swatch-dot is-selected" data-color="cream" style="--swatch: #e7dac6;" aria-label="Oatmeal Cream" aria-pressed="true"></button>
+                  <button type="button" class="swatch-dot" data-color="sand" style="--swatch: #b89574;" aria-label="Warm Sand" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="edit-tag edit-tag--tr" data-parallax data-speed="0.16">
+            <div class="edit-tag__card" data-tryon="hoodie">
+              <div class="edit-tag__media">
+                <img
+                  src="assets/p-hoodie.png"
+                  data-asset="p-hoodie.png"
+                  width="395"
+                  height="498"
+                  alt="Cropped Hoodie in ivory cotton fleece"
+                  class="edit-tag__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill" tabindex="0" role="button" aria-label="Wear Cropped Hoodie">
+                <h3 class="product-pill__name">Cropped Hoodie</h3>
+                <div class="product-pill__swatches" role="group" aria-label="Available colours for Cropped Hoodie">
+                  <button type="button" class="swatch-dot is-selected" data-color="ivory" style="--swatch: #efe5d5;" aria-label="Soft Ivory" aria-pressed="true"></button>
+                  <button type="button" class="swatch-dot" data-color="taupe" style="--swatch: #9b8471;" aria-label="Stone Taupe" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="edit-tag edit-tag--br" data-parallax data-speed="-0.24">
+            <div class="edit-tag__card" data-tryon="denim">
+              <div class="edit-tag__media">
+                <img
+                  src="assets/p-denim.png"
+                  data-asset="p-denim.png"
+                  width="423"
+                  height="495"
+                  alt="Denim Jacket in classic washed indigo"
+                  class="edit-tag__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill" tabindex="0" role="button" aria-label="Wear Denim Jacket">
+                <h3 class="product-pill__name">Denim Jacket</h3>
+                <div class="product-pill__swatches" role="group" aria-label="Available colours for Denim Jacket">
+                  <button type="button" class="swatch-dot is-selected" data-color="indigo" style="--swatch: #5d738a;" aria-label="Vintage Indigo" aria-pressed="true"></button>
+                  <button type="button" class="swatch-dot" data-color="chambray" style="--swatch: #8fa2b4;" aria-label="Washed Chambray" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- LAYER C: ONE SINGLE CONTINUOUS UNBROKEN FLYING GARMENT
+             Lifts pixel-for-pixel off its wooden hanger, sweeps whole across "FASH", and arrives
+             centered onto the model's shoulders before handing off into her real open-arms putting-on pose. -->
+        <div class="flying-cloth" id="flyingCloth" data-active-garment="coat" aria-hidden="true">
+          <img
+            id="flyingClothImg"
+            src="assets/coat-hero.png"
+            data-asset="coat-hero.png"
+            width="641"
+            height="1090"
+            alt=""
+            class="flying-cloth__img"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: LUXURY IN DETAIL
+         Cream canvas, giant pale-white blocky "LUXURY" / "IN DETAIL",
+         and two nude stiletto heels moving in opposite directions on scroll.
+    ================================================================ -->
+    <section id="luxury" class="section section--luxury" data-theme="cream" aria-labelledby="luxury-heading">
+      <div class="luxury-stage">
+        <div class="luxury-type reveal">
+          <h2 id="luxury-heading" class="display-headline luxury-type__main">LUXURY</h2>
+          <p class="display-headline luxury-type__sub">IN DETAIL</p>
+        </div>
+
+        <div class="luxury-heel luxury-heel--left" data-parallax data-speed="-0.26" data-drift-x="-38">
+          <img
+            src="assets/heel-left.png"
+            data-asset="heel-left.png"
+            width="900"
+            height="757"
+            alt="Nude patent leather pointed-toe stiletto heel floating in side profile"
+            class="luxury-heel__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="luxury-heel luxury-heel--right" data-parallax data-speed="0.26" data-drift-x="38">
+          <img
+            src="assets/heel-right.png"
+            data-asset="heel-right.png"
+            width="488"
+            height="900"
+            alt="Nude patent leather stiletto heel poised at a dramatic diagonal angle"
+            class="luxury-heel__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: SHOES
+         Cream gradient, top-centered Playfair heading & italic tagline,
+         seated armchair model on left, staggered 2x2 shoe card grid on right.
+    ================================================================ -->
+    <section id="shoes" class="section section--shoes" data-theme="cream" aria-labelledby="shoes-heading">
+      <div class="shoes-stage">
+        <header class="shoes-header reveal">
+          <h2 id="shoes-heading" class="shoes-header__title">Shoes</h2>
+          <span class="shoes-header__rule" aria-hidden="true"></span>
+          <p class="shoes-header__tagline">The Beauty of Being You</p>
+        </header>
+
+        <div class="shoes-layout">
+          <!-- Left: Dynamic Pixel-Locked Seated Model (Upper Cloth from Hero/Edit + Selected Footwear on Both Feet) -->
+          <div class="shoes-model reveal">
+            <div class="shoes-model__stack" id="shoesModelStack">
+              <img
+                id="shoesModelOutfitPrev"
+                src="assets/seated-outfit-coat-camel.png"
+                data-asset="seated-outfit-coat-camel.png"
+                data-decorative-clone="true"
+                width="874"
+                height="1105"
+                alt=""
+                aria-hidden="true"
+                class="shoes-model__layer shoes-model__layer--outfit-prev"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="shoesModelOutfit"
+                src="assets/seated-outfit-coat-camel.png"
+                data-asset="seated-outfit-coat-camel.png"
+                width="874"
+                height="1105"
+                alt="Model seated gracefully in a cream armchair wearing the selected Camel Trench Coat and cream trousers"
+                class="shoes-model__layer shoes-model__layer--outfit"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="shoesModelShoePrev"
+                src="assets/seated-shoe-pump-nude.png"
+                data-asset="seated-shoe-pump-nude.png"
+                data-decorative-clone="true"
+                width="874"
+                height="1105"
+                alt=""
+                aria-hidden="true"
+                class="shoes-model__layer shoes-model__layer--shoe-prev"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="shoesModelShoe"
+                src="assets/seated-shoe-pump-nude.png"
+                data-asset="seated-shoe-pump-nude.png"
+                width="874"
+                height="1105"
+                alt="Classic Nude Pumps in Blush Nude worn by the seated model"
+                class="shoes-model__layer shoes-model__layer--shoe"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Live paired styling pill showing synced upper cloth + currently worn footwear -->
+            <div class="shoes-wearing-pill" id="shoesWearingPill" aria-live="polite">
+              <span class="shoes-wearing-pill__kicker">Styled Look</span>
+              <span class="shoes-wearing-pill__outfit" id="shoesOutfitLabel">Camel Trench Coat</span>
+              <span class="shoes-wearing-pill__sep" aria-hidden="true">+</span>
+              <span class="shoes-wearing-pill__shoe" id="shoesFootwearLabel">Classic Nude Pumps · Blush Nude</span>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 2x2 Staggered Shoe Grid (clicking any shoe or colour swatch dresses both feet live) -->
+          <div class="shoes-grid" role="list">
+            <article class="shoe-card reveal" data-shoe="sandal" style="--reveal-delay: 0ms;" role="listitem">
+              <div class="shoe-card__media">
+                <img
+                  src="assets/s-sandal.png"
+                  data-asset="s-sandal.png"
+                  width="359"
+                  height="324"
+                  alt="Strappy Heeled Sandals in minimalist nude leather"
+                  class="shoe-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill product-pill--shoe" tabindex="0" role="button" aria-label="Wear Strappy Heeled Sandals">
+                <div class="product-pill__top">
+                  <h3 class="product-pill__name">Strappy Heeled Sandals</h3>
+                  <div class="product-pill__swatches" role="group" aria-label="Colours for Strappy Heeled Sandals">
+                    <button type="button" class="swatch-dot is-selected" data-color="nude" style="--swatch: #e2c2a8;" aria-label="Soft Nude" aria-pressed="true"></button>
+                    <button type="button" class="swatch-dot" data-color="tan" style="--swatch: #c3a184;" aria-label="Champagne Tan" aria-pressed="false"></button>
+                  </div>
+                </div>
+                <div class="shoe-rating" aria-label="Rated 4.9 out of 5 stars">
+                  <span class="shoe-rating__stars" aria-hidden="true">★★★★★</span>
+                  <span class="shoe-rating__value">4.9</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="shoe-card is-wearing reveal" data-shoe="pump" style="--reveal-delay: 140ms;" role="listitem">
+              <div class="shoe-card__media">
+                <img
+                  src="assets/s-pump.png"
+                  data-asset="s-pump.png"
+                  width="700"
+                  height="559"
+                  alt="Classic Nude Pumps with glossy pointed toes and stiletto heels"
+                  class="shoe-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill product-pill--shoe" tabindex="0" role="button" aria-label="Wear Classic Nude Pumps">
+                <div class="product-pill__top">
+                  <h3 class="product-pill__name">Classic Nude Pumps</h3>
+                  <div class="product-pill__swatches" role="group" aria-label="Colours for Classic Nude Pumps">
+                    <button type="button" class="swatch-dot is-selected" data-color="nude" style="--swatch: #e8c9b2;" aria-label="Blush Nude" aria-pressed="true"></button>
+                    <button type="button" class="swatch-dot" data-color="noir" style="--swatch: #35271e;" aria-label="Noir Espresso" aria-pressed="false"></button>
+                  </div>
+                </div>
+                <div class="shoe-rating" aria-label="Rated 5.0 out of 5 stars">
+                  <span class="shoe-rating__stars" aria-hidden="true">★★★★★</span>
+                  <span class="shoe-rating__value">5.0</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="shoe-card reveal" data-shoe="boot" style="--reveal-delay: 280ms;" role="listitem">
+              <div class="shoe-card__media">
+                <img
+                  src="assets/s-boot.png"
+                  data-asset="s-boot.png"
+                  width="363"
+                  height="351"
+                  alt="Elegant Ankle Boots in warm camel suede"
+                  class="shoe-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill product-pill--shoe" tabindex="0" role="button" aria-label="Wear Elegant Ankle Boots">
+                <div class="product-pill__top">
+                  <h3 class="product-pill__name">Elegant Ankle Boots</h3>
+                  <div class="product-pill__swatches" role="group" aria-label="Colours for Elegant Ankle Boots">
+                    <button type="button" class="swatch-dot is-selected" data-color="camel" style="--swatch: #b68c67;" aria-label="Camel Suede" aria-pressed="true"></button>
+                    <button type="button" class="swatch-dot" data-color="taupe" style="--swatch: #7c6654;" aria-label="Warm Taupe" aria-pressed="false"></button>
+                  </div>
+                </div>
+                <div class="shoe-rating" aria-label="Rated 4.8 out of 5 stars">
+                  <span class="shoe-rating__stars" aria-hidden="true">★★★★★</span>
+                  <span class="shoe-rating__value">4.8</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="shoe-card reveal" data-shoe="flat" style="--reveal-delay: 420ms;" role="listitem">
+              <div class="shoe-card__media">
+                <img
+                  src="assets/s-flat.png"
+                  data-asset="s-flat.png"
+                  width="392"
+                  height="216"
+                  alt="Timeless Ballet Flats in supple ivory cream leather"
+                  class="shoe-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="product-pill product-pill--shoe" tabindex="0" role="button" aria-label="Wear Timeless Ballet Flats">
+                <div class="product-pill__top">
+                  <h3 class="product-pill__name">Timeless Ballet Flats</h3>
+                  <div class="product-pill__swatches" role="group" aria-label="Colours for Timeless Ballet Flats">
+                    <button type="button" class="swatch-dot is-selected" data-color="ivory" style="--swatch: #efe3d2;" aria-label="Ivory Leather" aria-pressed="true"></button>
+                    <button type="button" class="swatch-dot" data-color="sandstone" style="--swatch: #c79d76;" aria-label="Sandstone" aria-pressed="false"></button>
+                  </div>
+                </div>
+                <div class="shoe-rating" aria-label="Rated 4.9 out of 5 stars">
+                  <span class="shoe-rating__stars" aria-hidden="true">★★★★★</span>
+                  <span class="shoe-rating__value">4.9</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: ELEGANCE
+         Tan canvas, "A TOUCH OF TIMELESS", giant "ELEGANCE" overlapping the
+         model's torso while her head remains above the headline, plus coat
+         and dress flying cleanly into her torso and assembling onto her on scroll.
+    ================================================================ -->
+    <section id="style" class="section section--elegance" data-theme="tan" aria-labelledby="elegance-heading">
+      <div class="elegance-sticky">
+        <!-- Managed sticky studio backdrop: sunlit atelier halo, subtle diagonal light sweep & bronze vignette -->
+        <div class="elegance-backdrop" aria-hidden="true">
+          <div class="elegance-backdrop__glow" id="eleganceGlow"></div>
+          <div class="elegance-backdrop__beam" id="eleganceBeam"></div>
+          <div class="elegance-backdrop__vignette" id="eleganceVignette"></div>
+        </div>
+
+        <div class="elegance-stage">
+          <!-- Layer 1: Pixel-registered 4-stage model assembly stack (base slip -> 45 deg open -> 18 deg wrap -> final dressed) -->
+          <div class="elegance-model" id="eleganceModel">
+            <div class="elegance-model__stack">
+              <img
+                id="eleganceModelBase"
+                src="assets/model-base.png"
+                data-asset="model-base.png"
+                width="760"
+                height="1040"
+                alt="Editorial model in a minimalist champagne silk slip as the ensemble assembles"
+                class="elegance-model__img elegance-model__img--base"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="eleganceModelPuton"
+                src="assets/model-coat-puton.png"
+                data-asset="model-coat-puton.png"
+                data-decorative-clone="true"
+                width="1368"
+                height="1040"
+                alt=""
+                aria-hidden="true"
+                class="elegance-model__img elegance-model__img--puton"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="eleganceModelWrap"
+                src="assets/model-coat-wrap.png"
+                data-asset="model-coat-wrap.png"
+                data-decorative-clone="true"
+                width="1368"
+                height="1040"
+                alt=""
+                aria-hidden="true"
+                class="elegance-model__img elegance-model__img--wrap"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="eleganceModelDressed"
+                src="assets/model-coat.png"
+                data-asset="model-coat.png"
+                width="760"
+                height="1040"
+                alt="Poised fashion model dressed in timeless Camel Trench Coat"
+                class="elegance-model__img elegance-model__img--dressed"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <!-- Layer 2: Flying coat (left) & silk dress (right) gliding onto her shoulders BEFORE assembling -->
+          <div class="elegance-fly elegance-fly--coat" id="eleganceCoat" aria-hidden="true">
+            <img
+              id="eleganceCoatImg"
+              src="assets/coat-hero.png"
+              data-asset="coat-hero.png"
+              width="641"
+              height="1090"
+              alt=""
+              class="elegance-fly__img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="elegance-fly elegance-fly--dress" id="eleganceDress" aria-hidden="true">
+            <img
+              id="eleganceDressImg"
+              src="assets/dress-hero.png"
+              data-asset="dress-hero.png"
+              width="228"
+              height="474"
+              alt=""
+              class="elegance-fly__img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- Layer 3: Caption + scroll-driven letter-by-letter "ELEGANCE" across model's torso (head stays cleanly above!) -->
+          <div class="elegance-copy" id="eleganceCopy">
+            <p class="elegance-copy__eyebrow" id="eleganceEyebrow">A TOUCH OF TIMELESS</p>
+            <h2 id="elegance-heading" class="display-headline elegance-copy__title" aria-label="Elegance">
+              <span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="0">E</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="1">L</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="2">E</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="3">G</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="4">A</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="5">N</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="6">C</span></span><span class="elegance-letter-mask" aria-hidden="true"><span class="elegance-letter" data-letter-index="7">E</span></span>
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       SECTION 6: FOOTER / SHOP
+       Near-black woven herringbone band with "It's Shopping Time!" back-to-top
+       pill button, followed by a luxury Parisian Maison tan gradient footer
+       with live curated-look summary, directory, private list & seated model.
+  ================================================================ -->
+  <footer id="shop" class="section section--shop" data-theme="tan" aria-labelledby="footer-brand-heading">
+    <!-- Near-black fine herringbone atelier band -->
+    <div class="shop-banner">
+      <div class="shop-banner__inner reveal">
+        <p class="shop-banner__kicker">Autumn · Winter Atelier Edition</p>
+        <button
+          type="button"
+          id="scrollToTopBtn"
+          class="shop-cta"
+          aria-label="It's Shopping Time! Scroll back to the top of FASH"
+        >
+          <svg class="shop-cta__icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1.2 12H4.8L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="shop-cta__text">It's Shopping Time!</span>
+          <span class="shop-cta__arrow" aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Lower sunlit tan gradient Maison footer -->
+    <div class="shop-footer">
+      <span class="shop-footer__watermark display-headline" aria-hidden="true">FASH</span>
+
+      <div class="shop-footer__inner">
+        <div class="shop-story reveal">
+          <div class="shop-story__brand">
+            <h2 id="footer-brand-heading" class="display-headline shop-story__logo">FASH</h2>
+            <p class="shop-story__eyebrow">LE BOUTIQUE DES DAMME</p>
+          </div>
+
+          <p class="shop-story__text">
+            Born from a quiet devotion to sculptural tailoring and tactile softness, FASH celebrates the art of dressing with effortless poise. Every coat, silk drape, and hand-finished heel is conceived as a lasting chapter in your wardrobe—where warmth, restraint, and Parisian grace meet modern confidence.
+          </p>
+
+          <!-- Live Curated Look Summary synced with Hero Wardrobe, Outfit Edit & Shoes -->
+          <div class="shop-look" aria-live="polite">
+            <div class="shop-look__body">
+              <span class="shop-look__kicker">Your Curated Look</span>
+              <p class="shop-look__pair">
+                <span id="footerOutfitName">Camel Trench Coat</span>
+                <span class="shop-look__plus" aria-hidden="true">+</span>
+                <span id="footerShoeName">Classic Nude Pumps · Blush Nude</span>
+              </p>
+            </div>
+            <button type="button" class="shop-look__action" id="footerRestyleBtn">Re-Style ↑</button>
+          </div>
+
+          <!-- Structured Luxury Maison Directory & Private List -->
+          <div class="shop-directory">
+            <div class="shop-col">
+              <h3 class="shop-col__title">Collections</h3>
+              <ul class="shop-col__list">
+                <li><a href="#home">The Wardrobe</a></li>
+                <li><a href="#edit">Outfit Edit</a></li>
+                <li><a href="#shoes">Luxury Footwear</a></li>
+                <li><a href="#style">Timeless Elegance</a></li>
+              </ul>
+            </div>
+
+            <div class="shop-col">
+              <h3 class="shop-col__title">Ateliers</h3>
+              <ul class="shop-col__list shop-col__list--static">
+                <li>Paris · Rue Saint-Honoré</li>
+                <li>Milan · Via Montenapoleone</li>
+                <li>New York · SoHo Flagship</li>
+              </ul>
+            </div>
+
+            <div class="shop-col shop-col--newsletter">
+              <h3 class="shop-col__title">Private List</h3>
+              <form class="shop-newsletter" id="atelierForm" novalidate>
+                <label for="atelierEmail" class="sr-only">Email address for private atelier invitations</label>
+                <input
+                  id="atelierEmail"
+                  type="email"
+                  class="shop-newsletter__input"
+                  placeholder="Your email address"
+                  autocomplete="email"
+                  required
+                />
+                <button type="submit" class="shop-newsletter__btn">Join</button>
+              </form>
+              <p class="shop-newsletter__status" id="atelierStatus" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grounded full-scale seated editorial portrait -->
+        <div class="shop-model reveal" style="--reveal-delay: 140ms;">
+          <img
+            src="assets/model-footer.png"
+            data-asset="model-footer.png"
+            width="899"
+            height="936"
+            alt="Model seated in a tailored dark wool jacket, flowing pleated cream silk skirt, and ivory stiletto heels"
+            class="shop-model__img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <!-- Crisp full-width bottom Maison bar -->
+      <div class="shop-bottom">
+        <div class="shop-bottom__inner">
+          <span>© 2026 FASH · Le Boutique des Damme</span>
+          <span class="shop-bottom__center">Atelier Haute Prêt-à-Porter</span>
+          <div class="shop-bottom__links">
+            <a href="#home" aria-label="FASH Instagram showcase">Instagram</a>
+            <a href="#edit" aria-label="FASH Pinterest lookbook">Pinterest</a>
+            <a href="#style" aria-label="FASH Editorial journal">Journal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

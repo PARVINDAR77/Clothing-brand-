@@ -1,0 +1,9 @@
+# Exclude unrelated local directories and local reference recordings
+animations/
+WhatsApp Video*.mp4
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
